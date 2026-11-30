@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AETHER BASTION V12.2 // 8-BIT SUBCULTURE GACHA TD</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <!-- ==================== FULL-VIEWPORT LOBBY ==================== -->
+    <section id="lobbyView" class="view active">
+      <!-- Top Resource Bar -->
+      <header class="top-bar">
+        <div class="top-brand">
+          <div class="brand-chip">V12.2</div>
+          <div class="brand-text">
+            <h1>AETHER BASTION <span class="gold-txt">8-BIT</span></h1>
+            <span class="brand-tag">SUBCULTURE GACHA · CLASH DECK · RETRO TD</span>
+          </div>
+        </div>
+
+        <div class="top-resources">
+          <div class="res-box coin-box" title="승급용 로비 코인 (전투·상자에서 획득)">
+            <span class="res-ico">🪙</span>
+            <span id="lobbyCoins" class="res-val">500</span>
+          </div>
+          <div class="res-box gem-box" title="프리미엄 소환 젬">
+            <span class="res-ico">💎</span>
+            <span id="lobbyGems" class="res-val">160</span>
+            <button id="btnQuickShop" class="res-plus" title="젬 충전">+</button>
+          </div>
+          <button id="btnDailyClaim" class="px-btn btn-emerald btn-sm">🎁 일일 30💎</button>
+          <button id="btnBgmToggle" class="px-btn btn-dark btn-sm" title="8비트 배경음(BGM) 온/오프">🎵 BGM</button>
+          <button id="btnSoundToggle" class="px-btn btn-dark btn-sm" title="효과음(SFX) 온/오프">🔊 SFX</button>
+        </div>
+      </header>
+
+      <!-- Scrollable Full-Height Content Body -->
+      <main class="lobby-body">
+        <!-- TAB 1: BATTLE / STAGES -->
+        <section id="tab-stages" class="tab-panel active">
+          <div class="stage-hero-bar pixel-panel">
+            <div class="stage-hero-info">
+              <h2>⚔️ 작전 지역 출격</h2>
+              <p class="sub-txt">스테이지 클리어 시 <b>승리 상자(카드 조각+코인)</b>와 최초 클리어 젬을 획득합니다. 3웨이브마다 핵심 증강 3택!</p>
+            </div>
+            <div class="stage-deck-strip">
+              <span class="strip-label">현재 출격 덱</span>
+              <div id="stageDeckPreview" class="strip-cards"></div>
+              <button id="btnGoDeckFromStage" class="px-btn btn-blue btn-sm">덱 편집</button>
+            </div>
+          </div>
+
+          <div id="stageGrid" class="stage-grid"></div>
+        </section>
+
+        <!-- TAB 2: SUBCULTURE GACHA SUMMON -->
+        <section id="tab-summon" class="tab-panel">
+          <div class="summon-stage">
+            <div class="summon-banner-main pixel-panel">
+              <div class="banner-ribbon-row">
+                <span class="ribbon-chip ribbon-mythic">★ LIMITED PICK-UP · 릭 애슬리 & 도지 마스터</span>
+                <span id="luckBadge" class="ribbon-chip ribbon-vip hidden">🍀 VIP 행운 2배 활성</span>
+                <span class="ribbon-chip ribbon-rate">10연차 영웅(EPIC)+ 확정</span>
+              </div>
+
+              <div class="banner-center-art">
+                <div class="banner-spotlight" id="bannerShowcase"></div>
+                <div class="banner-headline">
+                  <h2>8-BIT CELESTIAL & MEME SUMMON</h2>
+                  <p>최전선 정예 병력부터 전설의 <b>호날두 · 스피드 · 기가차드 · 케이소</b>, 신화급 <b>릭 애슬리 · 도지 마스터</b>를 소환하세요.<br/>
+                  <span class="gold-txt">※ 유성 낙하 중 일정 확률로 상위 등급 승격(페이크아웃) 연출이 발동됩니다!</span></p>
+                </div>
+              </div>
+
+              <div class="banner-bottom-controls">
+                <div class="pity-cluster">
+                  <div class="pity-row">
+                    <span>전설 이상 천장 (80회 확정)</span>
+                    <strong id="gachaLegText" class="txt-legendary">0 / 80</strong>
+                  </div>
+                  <div class="px-progress"><div id="gachaLegFill" class="px-progress-fill fill-leg"></div></div>
+                  <div class="pity-row" style="margin-top:6px;">
+                    <span>신화 천장 (180회 확정)</span>
+                    <strong id="gachaMythicText" class="txt-mythic">0 / 180</strong>
+                  </div>
+                  <div class="px-progress"><div id="gachaMythicFill" class="px-progress-fill fill-myth"></div></div>
+                </div>
+
+                <div class="summon-btn-group">
+                  <button id="btnSummon1" class="px-btn btn-summon-1">
+                    <span class="s-title">🌠 1회 소환</span>
+                    <span class="s-cost">💎 160</span>
+                  </button>
+                  <button id="btnSummon10" class="px-btn btn-summon-10">
+                    <span class="s-title">✨ 10연차 소환</span>
+                    <span class="s-cost">💎 1,600 · EPIC+ 확정</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="summon-side pixel-panel">
+              <h3>📊 소환 확률 및 조각 지급</h3>
+              <ul id="rateTableList" class="rate-list"></ul>
+              <div class="side-note-box">
+                <h4>🃏 클래시 스타일 카드 승급</h4>
+                <p>중복 소환 시 <b>카드 조각</b>이 누적됩니다 (일반 +3장, 희귀·영웅 +2장, 전설·신화 +1장).</p>
+                <p><b>1→2렙: 10장 / 2→3렙: 20장 / 3→4렙: 40장</b> 순으로 모아 덱 화면에서 직접 승급하세요!</p>
+              </div>
+              <button id="btnSummonGoShop" class="px-btn btn-gold" style="width:100%;">💎 젬 충전하러 가기 (초회 2배)</button>
+            </aside>
+          </div>
+        </section>
+
+        <!-- TAB 3: CLASH ROYALE / PVZ DECK & COLLECTION -->
+        <section id="tab-deck" class="tab-panel">
+          <!-- Clash Royale Battle Deck Board -->
+          <div class="cr-deck-board pixel-panel">
+            <div class="cr-deck-head">
+              <div>
+                <h3>🛡️ 배틀 덱 (BATTLE DECK · <span id="deckCountText">3/5</span>)</h3>
+                <span class="sub-txt">평균 배치 코스트: <strong id="deckAvgCost" class="gold-txt">0G</strong> · 카드를 눌러 상세 정보/승급/교체</span>
+              </div>
+              <div class="cr-deck-btns">
+                <button id="btnAutoDeck" class="px-btn btn-emerald btn-sm">⚡ 자동 최강 덱</button>
+                <button id="btnClearDeck" class="px-btn btn-dark btn-sm">비우기</button>
+              </div>
+            </div>
+            <div id="equippedSlots" class="cr-deck-slots"></div>
+          </div>
+
+          <!-- Filter & Sort Bar -->
+          <div class="cr-toolbar">
+            <div class="filter-tabs" id="rarityFilters">
+              <button class="f-tab active" data-rarity="ALL">전체</button>
+              <button class="f-tab" data-rarity="MYTHIC">신화</button>
+              <button class="f-tab" data-rarity="LEGENDARY">전설</button>
+              <button class="f-tab" data-rarity="EPIC">영웅</button>
+              <button class="f-tab" data-rarity="RARE">희귀</button>
+              <button class="f-tab" data-rarity="COMMON">일반</button>
+            </div>
+            <div class="cr-toolbar-right">
+              <select id="sortSelect" class="px-select">
+                <option value="RARITY">등급 높은순</option>
+                <option value="LEVEL">레벨 높은순</option>
+                <option value="COST">코스트 낮은순</option>
+                <option value="UPGRADE">승급 가능 우선</option>
+              </select>
+              <span id="collectionCount" class="sub-txt">발견: 3 / 15</span>
+            </div>
+          </div>
+
+          <!-- Owned & Unowned Card Grids -->
+          <div class="cr-collection-wrap">
+            <div id="inventoryGrid" class="cr-card-grid"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: PREMIUM SHOP & MONETIZATION -->
+        <section id="tab-shop" class="tab-panel">
+          <div class="shop-banner-strip pixel-panel">
+            <div>
+              <h2>🛒 프리미엄 에테르 상점</h2>
+              <p class="sub-txt">무과금 젬 수급이 타이트하게 설계되어 있습니다. 모든 젬 패키지는 <b>최초 구매 시 2배(x2) 보너스</b>가 적용됩니다!</p>
+            </div>
+            <span class="mock-pill">💳 과금 BM 시뮬레이션 모드 (실제 결제 없음)</span>
+          </div>
+
+          <div class="shop-block">
+            <h3>👑 VIP 월정액 & 영구 게임패스</h3>
+            <div id="gamepassGrid" class="shop-grid"></div>
+          </div>
+
+          <div class="shop-block">
+            <h3>💎 젬 충전소 (최초 구매 2배 보너스!)</h3>
+            <div id="gemPackGrid" class="shop-grid gem-pack-grid"></div>
+          </div>
+
+          <div class="shop-footer-grid">
+            <div class="pixel-panel shop-util-box">
+              <h3>🎫 프로모션 쿠폰</h3>
+              <p class="sub-txt">개발/테스트용 쿠폰 코드를 입력할 수 있습니다.</p>
+              <div class="coupon-row">
+                <input id="couponInput" type="text" maxlength="20" placeholder="쿠폰 코드 입력 (예: DEVTEST)" />
+                <button id="btnRedeemCoupon" class="px-btn btn-gold btn-sm">적용</button>
+              </div>
+            </div>
+            <div class="pixel-panel shop-util-box">
+              <h3>💾 데이터 백업 & 초기화</h3>
+              <p class="sub-txt">브라우저 localStorage에 자동 저장됩니다.</p>
+              <div class="save-btn-row">
+                <button id="btnExportSave" class="px-btn btn-dark btn-sm">JSON 복사</button>
+                <button id="btnResetSave" class="px-btn btn-danger btn-sm">세이브 초기화</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Clash-Style Arcade Dock -->
+      <nav class="bottom-dock">
+        <button class="dock-btn active" data-tab="stages">
+          <span class="dock-ico">⚔️</span>
+          <span class="dock-lbl">전투</span>
+        </button>
+        <button class="dock-btn" data-tab="summon">
+          <span class="dock-ico">🌠</span>
+          <span class="dock-lbl">소환</span>
+        </button>
+        <button class="dock-btn" data-tab="deck">
+          <span class="dock-ico">🃏</span>
+          <span class="dock-lbl">덱 · 도감</span>
+          <span id="dockUpgradeDot" class="dock-dot hidden">!</span>
+        </button>
+        <button class="dock-btn" data-tab="shop">
+          <span class="dock-ico">💎</span>
+          <span class="dock-lbl">상점</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ==================== FULL-VIEWPORT BATTLE VIEW ==================== -->
+    <section id="battleView" class="view">
+      <!-- Compact Floating Top HUD -->
+      <header class="battle-top-hud">
+        <div class="hud-group">
+          <span id="hudStageName" class="hud-chip chip-stage">초록 평원 요새</span>
+          <span class="hud-chip">🌊 <strong id="hudWave">0 / 15</strong></span>
+          <span class="hud-chip txt-red">❤️ <strong id="hudHp">20/20</strong></span>
+          <span class="hud-chip txt-gold">🪙 <strong id="hudGold">260</strong></span>
+          <span class="hud-chip txt-cyan">💎 +<strong id="hudGemsEarned">0</strong></span>
+        </div>
+        <div id="activeAugmentsBar" class="hud-aug-strip"></div>
+        <div class="hud-group">
+          <button id="btnNextWave" class="px-btn btn-emerald btn-sm">▶ 웨이브 시작</button>
+          <button id="btnSpeed" class="px-btn btn-blue btn-sm">⏩ 1x</button>
+          <button id="btnPause" class="px-btn btn-dark btn-sm">⏸</button>
+          <button id="btnBattleBgm" class="px-btn btn-dark btn-sm" title="배경음(BGM) 온/오프">🎵</button>
+          <button id="btnBattleSound" class="px-btn btn-dark btn-sm" title="효과음(SFX) 온/오프">🔊</button>
+          <button id="btnRetreat" class="px-btn btn-danger btn-sm">🚪</button>
+        </div>
+      </header>
+
+      <!-- Full-Viewport Canvas Arena -->
+      <div id="battleArena" class="battle-arena">
+        <canvas id="gameCanvas" width="960" height="560"></canvas>
+        <div id="waveBannerOverlay" class="wave-banner hidden">WAVE 1</div>
+
+        <!-- Floating Tower Inspector Drawer -->
+        <aside id="battleInspector" class="battle-inspector pixel-panel hidden">
+          <div class="insp-top">
+            <img id="inspSprite" class="insp-img" alt="" />
+            <div class="insp-title-wrap">
+              <div class="insp-name-row">
+                <h4 id="inspName">타워명</h4>
+                <span id="inspRarity" class="rarity-badge">COMMON</span>
+              </div>
+              <div id="inspMeta" class="sub-txt">전투 Lv.1 · 카드 Lv.1</div>
+            </div>
+            <button id="btnCloseInspector" class="px-btn btn-dark btn-xs">✕</button>
+          </div>
+          <div id="inspStats" class="insp-stat-grid"></div>
+          <div id="inspSpecial" class="insp-desc"></div>
+          <div class="insp-target-row">
+            <span class="sub-txt">조준 우선순위</span>
+            <button id="btnCycleTarget" class="px-btn btn-dark btn-xs">선두 우선</button>
+          </div>
+          <div class="insp-btn-row">
+            <button id="btnUpgradeTower" class="px-btn btn-gold btn-sm">⬆ 강화</button>
+            <button id="btnSellTower" class="px-btn btn-danger btn-sm">💸 판매</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- PvZ Seed-Packet Style Bottom Deploy Dock -->
+      <footer class="pvz-deploy-dock">
+        <div id="deploySlots" class="pvz-seed-row"></div>
+        <div id="deployStatusText" class="pvz-hint">카드를 클릭(또는 키보드 1~6) 후 빈 땅에 배치하세요 · [Space 일시정지 / ESC 취소]</div>
+      </footer>
+    </section>
+
+    <!-- ==================== FULL-SCREEN SUBCULTURE GACHA CUTSCENE ==================== -->
+    <div id="gachaCutscene" class="gacha-cutscene hidden">
+      <canvas id="gachaCanvas"></canvas>
+      <div class="gacha-hud-top">
+        <span id="gachaPhaseBadge" class="gacha-phase-badge">SUMMONING...</span>
+        <button id="btnGachaSkip" class="px-btn btn-dark btn-sm">SKIP ⏭</button>
+      </div>
+
+      <!-- Interactive Single Card Reveal Layer -->
+      <div id="gachaRevealStage" class="gacha-reveal-stage hidden">
+        <div id="gachaRevealCard" class="gacha-splash-card">
+          <div id="revealRarityBanner" class="reveal-rarity-banner">LEGENDARY</div>
+          <div class="reveal-art-frame">
+            <img id="revealSprite" alt="" />
+          </div>
+          <h2 id="revealName">호날두 (CR7)</h2>
+          <p id="revealQuote" class="reveal-quote">"SIUUU!!"</p>
+          <p id="revealRole" class="sub-txt"></p>
+          <div id="revealShardBox" class="reveal-shard-box"></div>
+          <div class="reveal-tap-hint">화면을 클릭하여 다음 결과 보기 (<span id="revealCounter">1/10</span>)</div>
+        </div>
+      </div>
+
+      <!-- Final Summary Grid Layer -->
+      <div id="gachaSummaryStage" class="gacha-summary-stage hidden">
+        <div class="gacha-summary-box pixel-panel">
+          <div class="summary-head">
+            <div>
+              <h2 id="gachaSummaryTitle">✨ 소환 결과</h2>
+              <span id="gachaSummarySub" class="sub-txt"></span>
+            </div>
+          </div>
+          <div id="gachaResultsGrid" class="gacha-results-grid"></div>
+          <div class="summary-actions">
+            <button id="btnGachaAgain" class="px-btn btn-gold">다시 소환</button>
+            <button id="btnCloseGacha" class="px-btn btn-dark">로비로 돌아가기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CLASH-STYLE CARD DETAIL & UPGRADE MODAL ==================== -->
+    <div id="cardDetailModal" class="modal-backdrop hidden">
+      <div class="modal-box card-detail-box pixel-panel">
+        <div class="cd-header">
+          <div id="cdArtWrap" class="cd-art-wrap">
+            <img id="cdSprite" alt="" />
+            <span id="cdLevelBadge" class="cd-lv-badge">Lv.1</span>
+          </div>
+          <div class="cd-title-col">
+            <span id="cdRarityBadge" class="rarity-badge">COMMON</span>
+            <h2 id="cdName">타워명</h2>
+            <p id="cdRole" class="sub-txt"></p>
+            <div class="cd-progress-wrap">
+              <div class="px-progress cd-prog-bar"><div id="cdProgFill" class="px-progress-fill fill-green"></div></div>
+              <span id="cdProgText" class="cd-prog-text">0 / 10장</span>
+            </div>
+          </div>
+          <button id="btnCloseCardModal" class="px-btn btn-dark btn-xs">✕</button>
+        </div>
+
+        <div id="cdStatsGrid" class="cd-stats-grid"></div>
+        <div id="cdDescBox" class="cd-desc-box"></div>
+
+        <div class="cd-footer">
+          <button id="btnCardUpgrade" class="px-btn btn-emerald">⬆ 카드 승급</button>
+          <button id="btnCardEquip" class="px-btn btn-blue">덱에 장착</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 3-CARD SIMPLE AUGMENT MODAL ==================== -->
+    <div id="augmentModal" class="modal-backdrop hidden">
+      <div class="modal-box augment-box pixel-panel">
+        <div class="modal-head">
+          <div>
+            <h2>🃏 전술 증강 선택</h2>
+            <p class="sub-txt">직관적이고 강력한 전투 버프 1장을 선택하세요.</p>
+          </div>
+          <button id="btnRerollAugment" class="px-btn btn-blue btn-sm">🎲 무료 리롤 (1회)</button>
+        </div>
+        <div id="augmentCardsGrid" class="augment-grid"></div>
+      </div>
+    </div>
+
+    <!-- ==================== BATTLE RESULT + VICTORY CHEST MODAL ==================== -->
+    <div id="resultModal" class="modal-backdrop hidden">
+      <div class="modal-box result-box pixel-panel">
+        <h2 id="resultTitle">🎉 STAGE CLEAR!</h2>
+        <p id="resultSubtitle" class="sub-txt"></p>
+        <div id="resultSummary" class="result-summary"></div>
+        <div id="chestRewardBox" class="chest-reward-box hidden">
+          <h3>🎁 승리 상자 보상 (카드 조각)</h3>
+          <div id="chestDropsGrid" class="chest-drops-grid"></div>
+        </div>
+        <div class="modal-foot">
+          <button id="btnResultRetry" class="px-btn btn-blue">🔄 다시 도전</button>
+          <button id="btnResultLobby" class="px-btn btn-gold">🏠 로비로 복귀</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MOCK SHOP CHECKOUT MODAL ==================== -->
+    <div id="shopModal" class="modal-backdrop hidden">
+      <div class="modal-box shop-checkout-box pixel-panel">
+        <h2 id="shopModalTitle">💳 상품 구매 확인</h2>
+        <p id="shopModalDesc" class="sub-txt"></p>
+        <div class="mock-notice">※ 과금 모델 체험용 모의 결제 창입니다. 실제 비용이 청구되지 않습니다.</div>
+        <div class="modal-foot">
+          <button id="btnConfirmMockBuy" class="px-btn btn-emerald">결제 승인 (테스트)</button>
+          <button id="btnCancelMockBuy" class="px-btn btn-dark">취소</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Stack -->
+    <div id="toastContainer" class="toast-container"></div>
+  </div>
+
+  <!-- Core Modules (GitHub Pages & file:// Ready) -->
+  <script src="./js/config.js"></script>
+  <script src="./js/stages.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/save.js"></script>
+  <script src="./js/gacha.js"></script>
+  <script src="./js/sprites.js"></script>
+  <script src="./js/gacha_fx.js"></script>
+  <script src="./js/renderer.js"></script>
+  <script src="./js/game.js"></script>
+  <script src="./js/ui.js"></script>
+</body>
+</html>
